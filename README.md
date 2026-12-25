@@ -92,6 +92,11 @@ Per document:
        → optional normalize → save (.docx) / return
 ```
 
+The diagram below follows one example document (72,866 characters, 57 chunks)
+through the pipeline:
+
+![Summarization workflow: load, chunk, map, hierarchical reduce, normalize and save](docs/images/summarization_service_workflow.png)
+
 The summarization engine (`core/`) has no knowledge of FastAPI, Docker, or
 OpenWebUI — it only knows how to talk to an OpenAI-compatible chat completion
 endpoint. This means the API layer (`api/`) can be swapped, extended, or
