@@ -69,30 +69,19 @@ group size. See [Architecture](#architecture) below.
 
 ## Architecture
 
-```
-                     ┌──────────────┐
-                     │  OpenWebUI   │
-                     └──────┬───────┘
-                            │  OpenAPI Tool Server
-                            ▼
-                     ┌──────────────┐
-                     │   FastAPI    │   <- this repo
-                     │   service    │
-                     └──────┬───────┘
-                            │  OpenAI-compatible API
-                            ▼
-                     ┌──────────────┐
-                     │  LLM backend │   vLLM / Ollama / any
-                     │              │   OpenAI-compatible server
-                     └──────────────┘
+![System architecture: OpenWebUI calls the FastAPI service, which runs the summarization engine; the engine uses the vLLM server and the document folder](docs/images/system_architecture.png)
 
+The diagram shows the Docker Compose setup. vLLM can be replaced with Ollama or any
+other OpenAI-compatible server.
+
+```
 Per document:
   load → split (paragraph-aware) → map (structured extraction, per chunk)
        → hierarchical reduce (context-budget-aware batching)
        → optional normalize → save (.docx) / return
 ```
 
-The diagram below follows one example document (72,866 characters, 57 chunks)
+The next diagram follows one example document (72,866 characters, 57 chunks)
 through the pipeline:
 
 ![Summarization workflow: load, chunk, map, hierarchical reduce, normalize and save](docs/images/summarization_service_workflow.png)
